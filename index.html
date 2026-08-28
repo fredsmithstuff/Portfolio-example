@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://kit.fontawesome.com/d70e0a8b11.js" crossorigin="anonymous"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='30' fill='%23F9A002'/></svg>">
+    <title>Fred Smith</title>
+    <style>
+        :root{ /*to have uniform colours accorss the site*/
+            --bg: #F1F1EE;
+            --ink: #14171F;
+            --ink-soft: #585D68;
+            --ink-verysoft: #5d5f63;
+            --accent: #F9A002;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap');
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            margin: 0;
+            font-family: "Space Grotesk", Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        nav {
+            display: block;
+            background-color: #ffffff;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0px 1px 3px var(--ink-verysoft);
+        }
+
+        nav h3 {
+            color: var(--ink);
+            margin: 0px;
+            float: left;
+            font-size: 20px;
+        }
+        
+        nav ul {
+            float: right;
+            list-style: none;
+            margin: 0px;
+            padding: 0px;
+        }
+
+        nav ul li {
+            display: inline-block;
+            margin-left: 20px;
+        }
+
+        nav a {
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .clear {
+            clear: both;
+        }
+
+        header {
+            min-height: calc(100vh - 30px);
+            display: flex;
+            padding: 15px;
+            flex-direction: column;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(2px);
+            opacity: 0.4;
+            z-index: 0;
+        }
+
+        .blob1 { 
+            width: 260px; 
+            height: 260px; 
+            background: var(--accent); 
+            top: 100px; 
+            right: -130px; 
+        }
+
+        .blob2 { 
+            width: 220px; 
+            height: 220px; 
+            background: var(--accent); 
+            opacity: 0.2; 
+            bottom: 40px; 
+            left: -60px; 
+        }
+
+        #hero {
+            width: 90%;
+            max-width: 1000px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        header aside {
+            width: 48%;
+            float: left;
+            margin-top: 20px;
+        }
+
+        header article {
+            width: 45%;
+            float: right;
+            text-align: center;
+        }
+
+        header article img {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 15px;
+            box-shadow: 0px 5px 15px var(--ink-soft);
+        }
+
+        /* Hero Text & Buttons */
+        #hero h4 {
+            color: var(--accent);
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        #hero h1 {
+            color: var(--ink);
+            font-size: 36px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+
+        #hero p {
+            color: var(--ink-soft);
+            font-size: 16px;
+            line-height: 22px;
+            margin-bottom: 25px;
+        }
+
+        .butons {
+            margin-top: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            margin-right: 10px;
+            transition: 0.3s;
+        }
+
+        #firstbutton {
+            background-color: var(--accent);
+            color: #ffffff;
+            border: 2px solid var(--accent);
+        }
+
+        #secondbutton {
+            background-color: transparent;
+            color: var(--ink);
+            border: 2px solid var(--ink);
+        }
+
+        #firstbutton:hover {
+            background-color: var(--accent);
+        }
+
+        #firstbutton i {
+            color: var(--ink);
+        }
+
+        #firstbutton i:hover {
+            color: var(--bg);
+        }
+
+        #secondbutton i {
+            color: var(--ink);
+        }
+
+        #secondbutton i:hover {
+            color: var(--bg);
+        }
+
+        #secondbutton:hover {
+            background-color: var(--ink);
+            color: #ffffff;
+        }
+
+        #downarrowthing {
+            position: fixed; /*keeps it at the bottom*/
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--ink);
+            opacity: 50%;
+            z-index: 1000;
+            animation: fadeOutOnScroll linear both;
+            animation-timeline: scroll(root); /*so when the user scrolls it goes away*/
+            animation-range: 0px 150px;
+        }
+
+        @keyframes fadeOutOnScroll {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+
+        #usefullinks {
+            background-color: #ffffff;
+            border-radius: 15px;
+            padding: 60px 20px;
+            margin: 100px;
+            text-align: center;
+        }
+
+        .linksarea h2 {
+            color: var(--ink);
+            font-size: 24px;
+            margin: 0 0 10px 0;
+        }
+
+        .linksarea p {
+            color: var(--ink-soft);
+            font-size: 16px;
+            margin: 0 0 25px 0;
+        }
+
+        .spaceforlinks {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .spaceforlinks a {
+            color: var(--ink);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            border-radius: 5px;
+            padding: 12px 24px;
+            border: 2px solid var(--ink);
+            background-color: var(--bg);
+        }
+
+        .spaceforlinks a:hover {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            transition: 0.3s;
+            color: #ffffff;
+        }
+
+        .funkyborder { /*for the corner things to look different*/
+            position: relative;
+            padding: 40px;
+            border-radius: 12px;
+            background: var(--ink);
+            color: #fff;
+            }
+
+        .funkyborder::before, .funkyborder::after {
+            content: "";
+            position: absolute;
+            width: 30px;
+            height: 30px;
+        }
+
+        .funkyborder::before {
+            top: 10px;
+            left: 10px;
+            border-top: 4px solid var(--accent);
+            border-left: 4px solid var(--accent);
+        }
+
+        .funkyborder::after {
+            bottom: 10px;
+            right: 10px;
+            border-bottom: 4px solid var(--accent);
+            border-right: 4px solid var(--accent);
+        }
+
+        #orangebackground {
+            background-color: var(--accent);
+            padding: 30px;
+            margin: 0;
+        }
+
+        .projects-container {
+            width: 90%;
+            max-width: 1040px;
+            margin: 60px auto 100px auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .projects-header {
+            width: 100%;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(20, 23, 31, 0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 20px;
+        }
+
+        .projects-header-left h5 {
+            color: var(--accent);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin: 0 0 8px 0;
+        }
+
+        .projects-header-left h2 {
+            color: var(--ink);
+            font-size: 38px;
+            font-weight: 700;
+            margin: 0;
+            line-height: 1.1;
+        }
+
+        .projects-header-right p {
+            color: var(--ink-soft);
+            font-size: 15px;
+            line-height: 1.4;
+            margin: 0;
+            max-width: 320px;
+            text-align: right;
+        }
+
+        .projects {
+            padding: 36px 0;
+            background-color: var(--bg);
+            color: var(--ink-soft);
+            font-family: "Space Grotesk", sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 36px;
+        }
+
+        .projects *, .projects *::before, .projects *::after {
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 768px) {
+            .projects-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .projects-header-right p {
+                text-align: left;
+            }
+
+            .projects {
+                flex-direction: column;
+                justify-content: flex-start;
+            }
+
+            .cardwrapper {
+                width: 100%;
+                max-width: 320px;
+            }
+        }
+
+        .cardwrapper {
+            flex-shrink: 0;
+            width: 320px;
+            height: 520px;
+            will-change: transform, filter;
+            transform: translateZ(0);
+            filter: drop-shadow(0 8px 16px rgba(20, 23, 31, 0.12));
+            animation: cardFadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), 
+                        filter 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .radial { animation-delay: 0.2s; }
+        .linear { animation-delay: 0.4s; }
+        .conic  { animation-delay: 0.6s; }
+
+        .cardwrapper:hover {
+            transform: translateY(-8px) translateZ(0);
+            filter: drop-shadow(0 18px 28px rgba(20, 23, 31, 0.22));
+        }
+
+        .projectinfo {
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: #fcfcfc;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%);
+        }
+
+        .projectinfo::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: calc(100% - 30px);
+            height: 0px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+            transition: height 0.6s ease;
+            z-index: 3;
+        }
+
+        .cardwrapper:hover .projectinfo::after {
+            height: 4px;
+        }
+
+        .projectinfo::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 30px;
+            height: 30px;
+            z-index: 2;
+            transition: transform 0.6s ease;
+        }
+
+        .radial .projectinfo::before, .linear .projectinfo::before, .conic .projectinfo::before {
+            background-image: linear-gradient(135deg, var(--accent) 51%, transparent 0);
+        }
+
+        .cardwrapper:hover .projectinfo::before {
+            transform: scale(1.1);
+        }
+
+        .projectimage {
+            width: 100%;
+            height: 240px;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.8s ease, filter 0.8s ease;
+        }
+
+        /*the images for the project card headers*/
+        .radial .projectimage {
+            background-image: url('https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80');
+        }
+
+        .linear .projectimage {
+            background-image: url('https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=800&q=80');
+        }
+
+        .conic .projectimage {
+            background-image: url('https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcS4YwgH_v9AEjterkw2jX95V49Z4aioEpZiwQZMhbCBZKZXfSQhAjqx6WLk_mZu38vdPE1H6_56sL1WBKA');
+        }
+
+        .cardwrapper:hover .projectimage {
+            transform: scale(1.05);
+            filter: brightness(1.05);
+        }
+
+        .projectinfomation {
+            flex: 1;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .cardnumber {
+            color: var(--ink);
+            font-size: 28px;
+            font-weight: bold;
+            align-self: flex-end;
+        }
+
+        .projectdescription {
+            padding-right: 20px;
+            font-size: 14px;
+            line-height: 1.4;
+            color: var(--ink-soft);
+        }
+
+        .projectlink {
+            margin-top: auto;
+            padding-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            text-decoration: none;
+            transition: color 0.4s ease;
+        }
+
+        .projectlink svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.4s ease;
+        }
+
+        .cardwrapper:hover .projectlink {
+            color: var(--accent);
+        }
+
+        .cardwrapper:hover .projectlink svg {
+            transform: translate(4px, -4px);
+        }
+
+
+        /*sizes for other devices e.g. phones*/
+
+    @media (max-width: 900px) {
+        #hero {
+            flex-direction: column-reverse;
+            text-align: center;
+            gap: 20px;
+        }
+
+        header aside, header article {
+            width: 100%;
+            float: none;
+            margin-top: 0;
+        }
+
+        header article img {
+            max-width: 280px;
+            margin: 0 auto;
+        }
+
+        .butons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn {
+            margin-right: 0;
+        }
+
+        #usefullinks {
+            margin: 40px 20px;
+            padding: 40px 15px;
+        }
+    }
+
+    @media (max-width: 600px) {
+        nav h3 {
+            float: none;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        nav ul {
+            float: none;
+            text-align: center;
+        }
+
+        nav ul li {
+            display: inline-block;
+            margin: 0 10px;
+        }
+
+        #hero h1 {
+            font-size: 28px;
+        }
+
+        .projects-header-left h2 {
+            font-size: 28px;
+        }
+
+        .spaceforlinks {
+            flex-direction: column;
+            align-items: stretch;
+        }
+    }
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+        <nav>
+            <h3>Fred Smith</h3>
+            <ul>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#usefullinks">Links</a></li>
+            </ul>
+            <div class="clear"></div>
+        </nav>
+        
+        <div id="hero">
+            <aside>
+                <h4>Student in Y12</h4>
+                <h1>Hi, I'm Fred</h1>
+                <p>Welcome to my portfolio website! I am currently studying for A levels</p>
+                
+                <div class="butons">
+                    <a href="#projects" id="firstbutton" class="btn">My Projects</a>
+                    <a href="#" id="secondbutton" class="btn">Download CV</a>
+                </div>
+            </aside>
+            
+            <article>
+                <img src="img/Profile.jpg">
+            </article>
+            
+            <div class="clear"></div>
+        </div>
+        <i class="fa-solid fa-arrow-down-long fa-bounce fa-2xl" id="downarrowthing"></i>
+    </header>
+
+
+    <div class="projects-container" id="projects">
+        <div class="projects-header">
+            <div class="projects-header-left">
+                <h5>Selected Work</h5>
+                <h2>Projects & activities</h2>
+            </div>
+            <div class="projects-header-right">
+                <p>A few things I've built recently</p>
+            </div>
+        </div>
+
+        <section class="projects">
+            <div class="cardwrapper radial">
+                <article class="projectinfo">
+                    <div class="projectimage"></div>
+                    <div class="projectinfomation">
+                        <div class="cardnumber">01</div>
+                        <div class="projectdescription">Awarded the prestigious Arkwright Engineering Scholarship.</div>
+                        <a href="#" class="projectlink">
+                            View scholarship
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M7 17L17 7M7 7h10v10"/>
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+            </div>
+
+            <div class="cardwrapper linear">
+                <article class="projectinfo">
+                    <div class="projectimage"></div>
+                    <div class="projectinfomation">
+                        <div class="cardnumber">02</div>
+                        <div class="projectdescription">STEM experience across competitive engineering challenges, including F1 in Schools and Quadcopter Challenge.</div>
+                        <a href="#" class="projectlink">
+                            Explore STEM projects
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M7 17L17 7M7 7h10v10"/>
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+            </div>
+
+            <div class="cardwrapper conic">
+                <article class="projectinfo">
+                    <div class="projectimage"></div>
+                    <div class="projectinfomation">
+                        <div class="cardnumber">03</div>
+                        <div class="projectdescription">Coming soon... couldn't be asked to write another one just yet.</div>
+                        <a href="#" class="projectlink">
+                            More coming soon
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M7 17L17 7M7 7h10v10"/>
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </div>
+
+    <section id="orangebackground">
+        <section id="usefullinks" class="funkyborder">
+            <div class="linksarea">
+                <h2>Find Me Elsewhere</h2>
+                <p>Check out my articles and profile:</p>
+                <div class="spaceforlinks">
+                    <a href="https://www.linkedin.com/in/fred-smith-aba23b36b/"><i class="fa-brands fa-square-linkedin"></i> LinkedIn</a>
+                    <a href="https://brainstormarticles.substack.com/?utm_campaign=profile_chips"><i class="fa-brands fa-substack"></i> Substack</a>
+                    <a href="mailto:fredsmith.contact@gmail.com"><i class="fa-solid fa-envelope"></i> Email Me</a>
+                </div>
+            </div>
+        </section>
+    </section>
+
+
+</body>
+</html>
